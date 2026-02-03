@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>দীপঙ্করের ভ্যালেন্টাইন প্রস্তাব</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            overflow: hidden;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* রোমান্টিক হার্ট অ্যানিমেশন */
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 20px;
+            pointer-events: none;
+            animation: float 4s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .container-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 90%;
+            width: 450px;
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        .btn {
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        #noBtn {
+            position: relative;
+            background-color: #f3f4f6;
+            color: #4b5563;
+        }
+
+        #yesBtn {
+            background-color: #ff4081;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        .proposal-text {
+            color: #333;
+            margin-bottom: 2rem;
+            line-height: 1.5;
+        }
+
+        .success-animation {
+            animation: pop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* পালস অ্যানিমেশন হার্টের জন্য */
+        .main-heart {
+            fill: #ff4081;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ব্যাকগ্রাউন্ড হার্টস জেনারেট করার কন্টেইনার -->
+    <div id="heartContainer"></div>
+
+    <div class="container-card" id="mainCard">
+        <svg class="main-heart" viewBox="0 0 32 32">
+            <path d="M16 28.5L14.1 26.6C7.33 20.44 2.89 16.39 2.89 11.41C2.89 7.36 6.07 4.18 10.12 4.18C12.41 4.18 14.61 5.25 16 6.91C17.39 5.25 19.59 4.18 21.88 4.18C25.93 4.18 29.11 7.36 29.11 11.41C29.11 16.39 24.67 20.44 17.9 26.6L16 28.5Z" />
+        </svg>
+
+        <div id="content">
+            <h1 class="text-3xl font-bold proposal-text">দীপঙ্কর কি তোমার ভ্যালেন্টাইন হতে পারে?</h1>
+            
+            <div class="flex flex-row justify-center items-center gap-6" id="btnGroup">
+                <button class="btn" id="yesBtn" onclick="showSuccess()">হ্যাঁ</button>
+                <button class="btn" id="noBtn">না</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const mainCard = document.getElementById('mainCard');
+        const content = document.getElementById('content');
+
+        // 'না' বাটন সরানোর লজিক (Dodge Effect)
+        function moveButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        }
+
+        // মাউস ওভার এবং টাচ ইভেন্ট অ্যাড করা
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // মোবাইল স্ক্রল বন্ধ করতে
+            moveButton();
+        });
+
+        // 'হ্যাঁ' ক্লিক করলে যা হবে
+        function showSuccess() {
+            content.innerHTML = `
+                <div class="success-animation">
+                    <h2 class="text-4xl font-bold text-pink-600 mb-4">❤️</h2>
+                    <h1 class="text-2xl font-bold text-gray-800">আমি জানতাম তুমি আমায় হ্যাঁ বলবে!</h1>
+                    <p class="mt-4 text-pink-500 font-medium">তোমাকে অনেক ভালোবাসি ✨</p>
+                </div>
+            `;
+            
+            // সাকসেস হলে হার্ট রেইন বাড়িয়ে দেওয়া
+            setInterval(createHeart, 100);
+        }
+
+        // ব্যাকগ্রাউন্ড হার্ট জেনারেটর
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            document.getElementById('heartContainer').appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+
+        // শুরুতে কিছু হার্ট তৈরি করা
+        setInterval(createHeart, 500);
+    </script>
+</body>
+</html>
+
